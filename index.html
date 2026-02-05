@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine's 💖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #ffe6ee;
+      padding: 30px;
+      overflow: hidden;
+    }
+
+    h3 {
+      color: #d6336c;
+    }
+
+    p {
+      font-size: 18px;
+    }
+
+    /* CARD keeps image + buttons aligned */
+    .card {
+      width: 250px;          /* same as image */
+      margin: 0 auto;
+    }
+
+    img {
+      width: 250px;
+      border-radius: 15px;
+      margin: 20px 0;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;             /* space between YES & NO */
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #adb5bd;
+      color: white;
+      position: relative; /* normal at start */
+    }
+
+    #result {
+      display: none;
+    }
+
+    #result h2 {
+      color: #ff4d6d;
+      font-size: 36px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="mainContent">
+    <h3>Will you be my Valentine’s, Aymelat?</h3>
+    <p>I, Roby, am asking you to be my Valentine this February 14.</p>
+
+    <div class="card">
+      <img src="Images/aymelat.jpg" alt="Valentine Image">
+
+      <p id="answerText"><strong>You may answer now ❤️</strong></p>
+
+      <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">YES</button>
+        <button id="noBtn" onclick="moveNo()">NO</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="result">
+    <h2>AYIEIEIE 💕</h2>
+    <img src="Images/aust.jpg" alt="Happy Image">
+  </div>
+
+  <script>
+    let noCount = 0;
+    let startedMoving = false;
+
+    function moveNo() {
+      const noBtn = document.getElementById("noBtn");
+      const text = document.getElementById("answerText");
+
+      noCount++;
+
+      // Text changes
+      if (noCount === 2) {
+        text.innerHTML = "<strong>SIGE NA PLEASE 😭</strong>";
+      } else if (noCount === 5) {
+        text.innerHTML = "<strong>SUGOT NA BA 😭</strong>";
+      }
+
+      // After 7 taps → disappear
+      if (noCount >= 7) {
+        noBtn.style.display = "none";
+        return;
+      }
+
+      // Start random movement AFTER first tap
+      if (!startedMoving) {
+        startedMoving = true;
+        noBtn.style.position = "absolute";
+      }
+
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function sayYes() {
+      document.getElementById("mainContent").style.display = "none";
+      document.body.style.backgroundColor = "#fff";
+      document.getElementById("result").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
